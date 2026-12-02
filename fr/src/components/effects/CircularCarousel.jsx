@@ -318,7 +318,7 @@ const ProjectCard = ({
                 {item.description}
               </p>
 
-              <div
+              {/* <div
                 style={rise(onFirst, 5)}
                 className="mt-auto flex items-center gap-2 pt-4 text-[11px] uppercase tracking-[0.2em] text-cyan-200/60"
               >
@@ -326,7 +326,7 @@ const ProjectCard = ({
                 <span aria-hidden="true" style={{ animation: 'cc-nudge 1.6s ease-in-out infinite' }}>
                   →
                 </span>
-              </div>
+              </div> */}
             </section>
 
             {/* page 2 – iframe, links, stack */}

@@ -183,7 +183,7 @@ function Experiences() {
             scale={1.7}
             brightness={1.3}
             color1="#f8fdff"
-            color2="#ffeba9"
+            color2="#50f0f8"
             bandHeight={0.45}
             bandSpread={0.75}
             enableMouseInteraction
@@ -215,7 +215,7 @@ function Experiences() {
               animate={state}
               className="mb-12 text-center"
             >
-              <p className="mb-3 text-sm uppercase tracking-[0.5em] text-cyan-300/80">
+              <p className="mb-1 font-caveat text-sm italic !text-2xl text-bold tracking-[0.3em] text-cyan-300/80">
                 Intern
               </p>
 

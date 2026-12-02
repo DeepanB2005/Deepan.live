@@ -23,6 +23,7 @@ import { SkillGroup } from '../components/about/SkillGroup.jsx';
 import { EducationPhase } from '../components/about/EducationPhase.jsx';
 import { TechStacksPhase } from '../components/about/TechStacksPhase.jsx';
 import Experiences from './Experiences.jsx';
+import AchievementsPage from './Archievements.jsx';
 
 const container = {
   hidden: {},
@@ -179,6 +180,10 @@ function AboutPage() {
     v <= 0.001 ? 'hidden' : 'visible'
   );
 
+  // Achievements: track ref and progress
+  const achievementsRef = useRef(null);
+  const achievementsProgress = useSectionProgress(achievementsRef);
+
   return (
     <div className="relative w-full">
       <section
@@ -203,8 +208,8 @@ function AboutPage() {
           className="absolute inset-0 z-0 pointer-events-none"
         >
           <SideRays
-            rayColor1="#fbf4f5"
-            rayColor2="#ffffff"
+            rayColor1="#ccf9fb"
+            rayColor2="#d4fdf9"
             origin="top-right"
             speed={2.5}
             intensity={1.8}
@@ -284,7 +289,7 @@ function AboutPage() {
                 filter: introBlur,
               }}
             >
-              <p className="mb-4 text-sm uppercase tracking-[0.4em] text-cyan-300">
+              <p className="mb-2 font-caveat italic !text-xl tracking-[0.3em] text-cyan-300">
                 Meet the Developer
               </p>
               <div className="flex items-center gap-0 whitespace-nowrap">
@@ -317,7 +322,7 @@ function AboutPage() {
               }}
               className="absolute inset-0 flex flex-col justify-end -translate-y-[50px]"
             >
-              <p className="mb-2 text-sm uppercase tracking-[0.4em] text-cyan-300">
+              <p className="mb-2 font-caveat text-sm italic !text-2xl tracking-[0.2em] text-cyan-300">
                 Academic Background
               </p>
               <div className="flex items-center gap-0 whitespace-nowrap">
@@ -414,7 +419,7 @@ function AboutPage() {
                     rel="noopener noreferrer"
                     aria-label="GitHub"
                     style={{ pointerEvents: 'auto' }}
-                    className="group relative z-[40] pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-white bg-white/5 text-gray-300 transition-all duration-300 hover:scale-110 hover:border-white hover:bg-white/10 hover:text-white"
+                    className="group relative z-[40] pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-white border-2 bg-white/5 text-gray-300 transition-all duration-300 hover:scale-110 hover:border-white hover:bg-white/10 hover:text-white"
                   >
                     <FaGithub size={23} />
                   </a>
@@ -426,7 +431,7 @@ function AboutPage() {
                     rel="noopener noreferrer"
                     aria-label="LeetCode"
                     style={{ pointerEvents: 'auto' }}
-                    className="group relative z-[40] pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-yellow-400 bg-white/5 text-gray-300 transition-all duration-300 hover:scale-110 hover:border-[#FFA116] hover:bg-[#FFA116]/15 hover:text-[#FFA116]"
+                    className="group relative z-[40] pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-yellow-400 border-2 bg-white/5 text-gray-300 transition-all duration-300 hover:scale-110 hover:border-[#FFA116] hover:bg-[#FFA116]/15 hover:text-[#FFA116]"
                   >
                     <FaCode size={23} />
                   </a>
@@ -438,7 +443,7 @@ function AboutPage() {
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
                     style={{ pointerEvents: 'auto' }}
-                    className="group relative z-[40] pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-blue-500 bg-white/5 text-gray-300 transition-all duration-300 hover:scale-110 hover:border-[#0A66C2] hover:bg-[#0A66C2]/15 hover:text-[#0A66C2]"
+                    className="group relative z-[40] pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-blue-500 border-2 bg-white/5 text-gray-300 transition-all duration-300 hover:scale-110 hover:border-[#0A66C2] hover:bg-[#0A66C2]/15 hover:text-[#0A66C2]"
                   >
                     <FaLinkedin size={23} />
                   </a>
@@ -520,6 +525,11 @@ function AboutPage() {
       {/* Projects: starts on the same screen as Experiences, fades in over it */}
       <div ref={projectsRef} className="relative -mt-[100vh] w-full">
         <ProjectsPage progress={projectsProgress} />
+      </div>
+
+      {/* Achievements: starts after Projects, fades in over it */}
+      <div ref={achievementsRef} className="relative -mt-[100vh] w-full">
+        <AchievementsPage progress={achievementsProgress} />
       </div>
     </div>
   );

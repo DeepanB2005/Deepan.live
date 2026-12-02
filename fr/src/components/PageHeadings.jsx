@@ -35,6 +35,7 @@ export function PageHeading({
         intro
       fontSize={290}
       fontWeight={800}
+      fontFamily={'"Crimson Text", serif'}
       lineHeight={0.85}
       className={className}
       style={style}

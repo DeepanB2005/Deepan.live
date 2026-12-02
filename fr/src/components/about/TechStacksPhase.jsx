@@ -17,7 +17,7 @@ export function TechStacksPhase({ progress, exitProgress, techOpacity, techY, te
       className="absolute inset-0 z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 pt-16 md:px-12 lg:px-20"
     >
       <div className="mb-4">
-        <p className="mb-2 text-sm uppercase tracking-[0.4em] text-cyan-300">
+        <p className="mb-2 font-caveat text-sm italic !text-lg tracking-[0.2em] text-cyan-300">
           What I Work With
         </p>
         <PageHeading

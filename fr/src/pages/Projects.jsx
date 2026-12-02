@@ -19,7 +19,10 @@ const pad = (n) => String(n).padStart(2, '0');
 export const PROJECTS_SCREENS = 5.5;          // section height in screens (= scroll length)
 export const EXPERIENCES_FADE = [0.06, 0.22]; // Experiences: 1 -> 0
 export const PROJECTS_FADE = [0.12, 0.28];    // Projects:    0 -> 1
-export const ORBIT_RANGE = [0.34, 0.94];      // orbit spins after the cross-fade
+export const ORBIT_RANGE = [0.32, 0.76];      // orbit spins after the cross-fade
+// Projects fades out slowly over the last screen of its scroll, while the
+// Achievements page (which overlaps this section) glides in from the left.
+export const PROJECTS_EXIT = [0.79, 0.945];   // Projects:    1 -> 0
 export const PROJECTS_NAV_TARGET = 0.3;       // where the "Projects" nav link lands
 
 /**
@@ -67,77 +70,72 @@ export function useSectionProgress(ref) {
 // ---------------------------------------------------------------------------
 const projects = [
   {
-    title: 'Club Management System',
-    date: 'Month YYYY',
-    description: 'A complete platform for managing club memberships, events, announcements and student activities.',
-    tags: ['React', 'Full Stack', 'Database'],
-    images: [club],
+    title: 'CNC Machine Inspection AI Tool',
+    date: '2025',
+    description:
+      'An AI-powered CNC quality inspection system that automates component dimension measurement and tolerance validation using YOLO-based computer vision. Integrates defect detection, OpenCV image processing, and synthetic data generation for reliable automated quality assurance.',
+    tags: ['YOLO', 'OpenCV', 'FastAPI', 'React.js', 'Computer Vision'],
+    images: [cnc],
     preview: '',
-    github: 'https://github.com/DeepanB2005',
-    live: 'https://github.com/DeepanB2005',
-  },
-  {
-    title: 'Resume Parser',
-    date: 'Month YYYY',
-    description: 'An intelligent resume parsing application that extracts and structures candidate information.',
-    tags: ['Python', 'NLP', 'GenAI'],
-    images: [res],
-    preview: '',
-    github: 'https://github.com/DeepanB2005',
-    live: 'https://github.com/DeepanB2005',
+    github: 'https://github.com/DeepanB2005/CNC-output-Inspection-AI-Tool',
+    live: 'https://cnc-inspection-tool.netlify.app/',
   },
   {
     title: 'SkillBridge',
-    date: 'Month YYYY',
-    description: 'A skill-development and opportunity platform designed to connect learners with practical growth paths.',
-    tags: ['React', 'Node.js', 'MongoDB'],
+    date: '2026',
+    description:
+      'An AI-powered job and skill recommendation platform that uses Sentence Transformer embeddings for semantic job–candidate matching. Features intelligent resume parsing, personalized job recommendations, recruiter dashboards, and freelancer services, deployed using Docker and Kubernetes.',
+    tags: ['MERN', 'Sentence Transformers', 'Docker', 'Kubernetes', 'GenAI'],
     images: [skillbridge],
     preview: '',
-    github: 'https://github.com/DeepanB2005',
-    live: 'https://github.com/DeepanB2005',
+    github: 'https://github.com/DeepanB2005/The-Matrixx.git',
+    live: 'http://skillbridge-matrixx.vercel.app/',
   },
   {
-    title: 'QuickShift',
-    date: 'Month YYYY',
-    description: 'A fast, responsive application experience built around streamlined workflows and quick interactions.',
-    tags: ['React', 'JavaScript', 'UI/UX'],
-    images: [quickshift],
-    preview: '',
-    github: 'https://github.com/DeepanB2005',
-    live: 'https://github.com/DeepanB2005',
-  },
-  {
-    title: 'Smart Process Automation',
-    date: 'Month YYYY',
-    description: 'An automation-oriented solution for simplifying repetitive digital processes and operations.',
-    tags: ['Automation', 'Python', 'Workflow'],
-    images: [spa],
-    preview: '',
-    github: 'https://github.com/DeepanB2005',
-    live: 'https://github.com/DeepanB2005',
-  },
-  {
-    title: 'Gene Analysis',
-    date: 'Month YYYY',
-    description: 'A data-focused project exploring genomic datasets and transforming results into useful insights.',
-    tags: ['Python', 'Data Science', 'AI'],
+    title: 'Genomic Surveillance Platform',
+    date: '2025',
+    description:
+      'An AI-driven genomic surveillance platform leveraging DNA-BERT for gene sequence analysis and mutation insights. Provides interactive geographical visualizations and analytical dashboards for tracking disease spread, transmissibility, drug resistance, and mutation patterns.',
+    tags: ['DNA-BERT', 'Python', 'Flask', 'React', 'Leaflet', 'AI/ML'],
     images: [gene],
     preview: '',
-    github: 'https://github.com/DeepanB2005',
-    live: 'https://github.com/DeepanB2005',
+    github: 'https://github.com/DeepanB2005/Genomic_Surveillance.git',
+    live: 'https://genomicsurviellance.vercel.app/',
   },
   {
-    title: 'CNC Monitoring',
-    date: 'Month YYYY',
-    description: 'A monitoring interface for CNC workflows, machine activity and operational data visualization.',
-    tags: ['React', 'IoT', 'Data Visualization'],
-    images: [cnc],
+    title: 'AI Resume Parser & Job Recommendation System',
+    date: '2025',
+    description:
+      'An intelligent resume screening and job recommendation system that extracts candidate information from image-based resumes using Tesseract OCR. Applies machine learning techniques to identify relevant job opportunities and integrates an interactive chatbot for conversational job discovery and recommendations.',
+    tags: ['Python', 'Tesseract OCR', 'Machine Learning', 'NLP', 'Chatbot'],
+    images: [res],
     preview: '',
-    github: 'https://github.com/DeepanB2005',
-    live: 'https://github.com/DeepanB2005',
+    github: 'https://github.com/DeepanB2005/ResumeScreener.git',
+    live: 'https://resumeapp123.netlify.app/',
+  },
+  {
+    title: 'ClubSync – College Club & Event Management',
+    date: '2025',
+    description:
+      'A full-stack college club management platform that streamlines club operations, event organization, and student engagement. Features dedicated admin, club leader, and student dashboards with club creation, event management, membership requests, member administration, and profile management.',
+    tags: ['React', 'Node.js', 'Express.js', 'MongoDB', 'MERN'],
+    images: [club],
+    preview: '',
+    github: 'https://github.com/DeepanB2005/Club-Sync.git',
+    live: 'https://club-events.vercel.app/',
+  },
+  {
+    title: 'QuickShift – On-Demand Service Marketplace',
+    date: '2025',
+    description:
+      'A MERN-stack service marketplace connecting customers with skilled blue-collar professionals for on-demand services such as home repairs and moving assistance. Designed to simplify service discovery, worker connections, and booking through a responsive web and mobile-friendly experience.',
+    tags: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Firebase', 'Leaflet'],
+    images: [quickshift],
+    preview: '',
+    github: 'https://github.com/DeepanB2005/QuickShift.git',
+    live: 'https://quick-shift-net.vercel.app/',
   },
 ];
-
 // Map the project data onto the shape CircularCarousel expects.
 const orbitItems = projects.map((p) => ({
   title: p.title,
@@ -179,21 +177,36 @@ function ProjectsPage({ progress: progressProp }) {
 
   const [shown, setShown] = useState(false);
   const [active, setActive] = useState(0);
+  const [entryKey, setEntryKey] = useState(0);
+  const wasVisible = useRef(false);
 
   // Cross-fade in: invisible while Experiences is still on screen.
   const reveal = useTransform(progress, PROJECTS_FADE, [0, 1]);
-  const revealPointer = useTransform(reveal, (v) => (v > 0.5 ? 'auto' : 'none'));
-  const revealVisibility = useTransform(reveal, (v) => (v > 0 ? 'visible' : 'hidden'));
+  // Slow fade-out at the end (opacity + gentle zoom-out + blur).
+  const exit = useTransform(progress, PROJECTS_EXIT, [1, 0], { clamp: true });
+  const opacity = useTransform([reveal, exit], ([a, b]) => a * b);
+  const exitScale = useTransform(exit, [0, 1], [0.92, 1]);
+  const exitBlur = useTransform(exit, [0, 1], ['blur(14px)', 'blur(0px)']);
+  const revealPointer = useTransform(opacity, (v) => (v > 0.5 ? 'auto' : 'none'));
+  const revealVisibility = useTransform(opacity, (v) => (v > 0.001 ? 'visible' : 'hidden'));
 
   // 0 -> 1 while the orbit turns (drives the HUD progress line)
   const orbitLocal = useTransform(progress, ORBIT_RANGE, [0, 1], { clamp: true });
 
   // Mount the carousel when the fade starts (and remount when you scroll back
   // up and down again). Its angle comes straight from `progress`.
-  useMotionValueEvent(reveal, 'change', (v) => setShown(v > 0));
+  useMotionValueEvent(opacity, 'change', (v) => {
+    const visible = v > 0.001;
+    setShown(visible);
+    if (visible && !wasVisible.current) setEntryKey((key) => key + 1);
+    wasVisible.current = visible;
+  });
   useEffect(() => {
-    setShown(reveal.get() > 0);
-  }, [reveal]);
+    const visible = opacity.get() > 0.001;
+    setShown(visible);
+    wasVisible.current = visible;
+    if (visible) setEntryKey((key) => key + 1);
+  }, [opacity]);
 
   const particles = useMemo(() => PARTICLES, []);
   const current = projects[active] ?? projects[0];
@@ -202,12 +215,12 @@ function ProjectsPage({ progress: progressProp }) {
     <section
       ref={sectionRef}
       id="projects"
-      className="pointer-events-none relative w-full text-white mb-10"
+      className="pointer-events-none relative w-full text-white"
       style={{ height: `${PROJECTS_SCREENS * 100}vh` }}
     >
       <motion.div
         className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden"
-        style={{ opacity: reveal, visibility: revealVisibility, pointerEvents: revealPointer }}
+        style={{ opacity, scale: exitScale, filter: exitBlur, visibility: revealVisibility, pointerEvents: revealPointer }}
       >
         {/* ---------- background ---------- */}
         <div className="pointer-events-none absolute inset-0 z-0">
@@ -279,6 +292,7 @@ function ProjectsPage({ progress: progressProp }) {
 
         {/* ---------- heading ---------- */}
         <motion.div
+          key={`projects-heading-${entryKey}`}
           initial={{ opacity: 0, y: -30, filter: 'blur(10px)' }}
           animate={
             shown
@@ -295,7 +309,7 @@ function ProjectsPage({ progress: progressProp }) {
               animate={{ width: shown ? 56 : 0 }}
               transition={{ duration: 1, delay: 0.3, ease: EASE }}
             />
-            <p className="text-sm uppercase tracking-[0.5em] text-cyan-300/80">Selected Work</p>
+            <p className="font-caveat italic !text-2xl tracking-[0.3em] text-cyan-300/80">Selected Work</p>
             <motion.span
               className="h-px bg-gradient-to-l from-transparent to-cyan-300/70"
               initial={{ width: 0 }}
@@ -304,7 +318,7 @@ function ProjectsPage({ progress: progressProp }) {
             />
           </div>
           <motion.h2
-            className="bg-clip-text text-4xl font-bold tracking-tight text-transparent md:text-6xl"
+            className="bg-clip-text text-4xl font-bold tracking-tight text-transparent md:text-6xl p-2"
             style={{
               backgroundImage: 'linear-gradient(90deg,#ffffff,#7ffcf5,#ffb3c1,#ffffff)',
               backgroundSize: '200% 100%',

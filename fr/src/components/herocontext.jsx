@@ -15,12 +15,12 @@ const HeroContent = () => {
   return (
     <section id="about" className="max-w-5xl text-left text-white">
       <motion.p
-        className="mb-4 border-l-2 border-cyan-200 pl-3 font-semibold uppercase tracking-[0.3em] text-cyan-300 sm:text-base"
+        className="mb-4 border-l-2 border-cyan-200 pl-3 !text-lg font-caveat italic tracking-[0.5em] text-cyan-300 sm:text-base"
         initial={reduce ? false : hidden}
         animate={show ? visible : hidden}
         transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
       >
-        The guy behind the screen.
+        The Guy Behind The Scene.
       </motion.p>
 
       <motion.div
@@ -55,7 +55,7 @@ const HeroContent = () => {
               guides={false}
               fontFamily={'Georgia, "Times New Roman", serif'}
               letterSpacing={0.01}
-              accentColor="#38fcf6"
+              accentColor="#3880fc"
               reach={200}
               softness={0.8}
               lineStyle="dashed"
